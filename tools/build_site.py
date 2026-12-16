@@ -18,6 +18,7 @@ IMG = DOCS / "img"
 # ---------------------------------------------------------------- links
 # Leave a value empty ("") to show "coming soon" instead of a button.
 LINKS = {
+    "microsoft_store": "https://apps.microsoft.com/detail/9NS0SP4088RP",
     "windows_download": "https://github.com/mbaas2/FiveQThoughts/releases/latest",
     "mac_download": "https://github.com/mbaas2/FiveQThoughts/releases/latest",
     "testflight": "https://testflight.apple.com/join/Fmn9sSgS",  # FiveQ (iPhone + Apple Watch) beta; use an App Store link here once live
@@ -86,11 +87,12 @@ T = {
         ],
         "install_win_h3": "🪟 Windows",
         "install_win": [
-            "<code>FiveQThoughts-Setup-x.y.z.exe</code> herunterladen und ausführen (keine Admin-Rechte nötig).",
-            "App starten, auf <strong>⚙ Einstellungen</strong> klicken und den Key eintragen.",
-            "Mit <strong>Strg+Alt+Q</strong> jederzeit ein- und ausblenden.",
+            "Am einfachsten über den <a href=\"{microsoft_store}\"><strong>Microsoft Store</strong></a> installieren – oder per <strong>WinGet</strong> im Terminal: <code>winget install 9NS0SP4088RP -s msstore</code>.",
+            "Alternativ <code>FiveQThoughts-Setup-x.y.z.exe</code> (ohne Admin-Rechte) oder das portable ZIP von GitHub laden.",
+            "App starten, auf <strong>⚙ Einstellungen</strong> klicken, Key eintragen und mit <strong>Strg+Alt+Q</strong> jederzeit ein-/ausblenden.",
         ],
         "install_win_note": "Benötigt die Microsoft Edge WebView2 Runtime – in Windows 11 bereits enthalten.",
+        "msstore_btn": "Microsoft Store",
         "install_mac_h3": "🖥️ Mac",
         "install_mac": [
             "FiveQThoughts herunterladen und entpacken.",
@@ -172,11 +174,12 @@ T = {
         ],
         "install_win_h3": "🪟 Windows",
         "install_win": [
-            "Download and run <code>FiveQThoughts-Setup-x.y.z.exe</code> (no admin rights needed).",
-            "Start the app, click <strong>⚙ Settings</strong> and enter your key.",
-            "Press <strong>Ctrl+Alt+Q</strong> anytime to show or hide it.",
+            "Easiest via the <a href=\"{microsoft_store}\"><strong>Microsoft Store</strong></a> – or via <strong>WinGet</strong> in a terminal: <code>winget install 9NS0SP4088RP -s msstore</code>.",
+            "Alternatively download <code>FiveQThoughts-Setup-x.y.z.exe</code> (no admin rights needed) or the portable ZIP from GitHub.",
+            "Start the app, click <strong>⚙ Settings</strong>, enter your key, and press <strong>Ctrl+Alt+Q</strong> anytime to show or hide it.",
         ],
         "install_win_note": "Requires the Microsoft Edge WebView2 Runtime – already included in Windows 11.",
+        "msstore_btn": "Microsoft Store",
         "install_mac_h3": "🖥️ Mac",
         "install_mac": [
             "Download and unzip FiveQThoughts.",
@@ -374,7 +377,7 @@ def index(lang):
   <h2>{t["install_h2"]}</h2><p class="sub">{link_tb(t["install_sub"])}</p>
   <div class="install">
     <div class="card"><h3>{t["install_keys_h3"]}</h3><ul>{li(t["install_keys"])}</ul></div>
-    <div class="card"><h3>{t["install_win_h3"]}</h3><ol>{li(t["install_win"])}</ol><p class="note">{escape(t["install_win_note"])}</p>{button(LINKS["windows_download"], t["download"], True, t)}</div>
+    <div class="card"><h3>{t["install_win_h3"]}</h3><ol>{li(t["install_win"])}</ol><p class="note">{escape(t["install_win_note"])}</p><div class="cta-row">{button(LINKS["microsoft_store"], t["msstore_btn"], True, t)} {button(LINKS["windows_download"], t["download"], False, t)}</div></div>
     <div class="card"><h3>{t["install_mac_h3"]}</h3><ol>{li(t["install_mac"])}</ol><p class="note">{escape(t["install_mac_note"])}</p>{button(LINKS["mac_download"], t["download"], True, t)}</div>
     <div class="card"><h3>{t["install_ios_h3"]}</h3><ol>{li(t["install_ios"])}</ol>{button(LINKS["testflight"], t["testflight"], True, t)}</div>
   </div>
